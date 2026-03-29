@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>谢瑞瓯 | 设计作品集 PORTFOLIO</title>
+    <style>
+        /* ================= 全局变量与基础 ================= */
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap'); /* 引入圆润英文字体 */
+
+        :root {
+            --pink: #ff85c0;
+            --blue: #69c0ff;
+            --yellow: #ffd666;
+            --green: #95de64;
+            --purple: #b37feb;
+            --text-main: #333333;
+            --text-sub: #666666;
+            --bg-color: #fcf9fb;
+            --white: #ffffff;
+            --font-main: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            --font-en: 'Nunito', sans-serif;
+            --shadow: 0 15px 35px rgba(255, 133, 192, 0.15);
+            --border-radius: 24px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            background-image: radial-gradient(circle at 15% 50%, rgba(255,133,192,0.06), transparent 30%),
+                              radial-gradient(circle at 85% 30%, rgba(105,192,255,0.06), transparent 30%);
+            scroll-behavior: smooth;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; border-radius: var(--border-radius); }
+
+        .container {
+            max-width: 1400px; /* 屏幕撑满大布局 */
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        section { padding: 120px 0; }
+
+        /* Y2K 风格节标题 */
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: 900;
+            margin-bottom: 60px;
+            color: var(--pink);
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .section-title::after { content: '✨'; position: absolute; top: -10px; right: -40px; font-size: 1.8rem; animation: pulse 2s infinite; }
+
+        /* 动画类 */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+        @keyframes float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-20px) rotate(5deg); } }
+
+        /* ================= 导航栏 (置顶居中) ================= */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(252, 249, 251, 0.85);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* 居中导航 */
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .nav-links li a {
+            font-weight: 700;
+            color: var(--text-sub);
+            transition: color 0.3s;
+            position: relative;
+            padding: 5px 0;
+            font-size: 1.05rem;
+        }
+
+        .nav-links li a:hover { color: var(--pink); }
+        .nav-links li a::before {
+            content: '✿'; position: absolute; left: 50%; top: -15px; transform: translateX(-50%) scale(0);
+            color: var(--yellow); transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        .nav-links li a:hover::before { transform: translateX(-50%) scale(1); }
+
+        /* 右上角按钮 */
+        .btn-talk {
+            padding: 10px 25px;
+            background: linear-gradient(135deg, var(--pink), var(--yellow));
+            color: var(--white);
+            font-weight: 900;
+            font-size: 1rem;
+            border-radius: 50px;
+            box-shadow: 0 8px 20px rgba(255, 133, 192, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            z-index: 2; /* 防止被汉堡菜单盖住 */
+        }
+        .btn-talk:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 12px 25px rgba(255, 133, 192, 0.6); }
+
+        .menu-toggle { display: none; cursor: pointer; font-size: 2rem; color: var(--pink); z-index: 2;}
+
+        /* ================= 首页封面 (Hero Section) ================= */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* 装饰元素 */
+        .decoration { position: absolute; pointer-events: none; }
+        .star-1 { top: 20%; left: 15%; font-size: 4rem; animation: float 4s infinite ease-in-out; text-shadow: 0 0 20px rgba(255,214,102,0.8); }
+        .star-2 { bottom: 25%; right: 18%; font-size: 3rem; animation: float 5s infinite ease-in-out reverse; text-shadow: 0 0 20px rgba(105,192,255,0.8); }
+        .bubble-1 { top: 30%; right: 10%; width: 150px; height: 150px; background: radial-gradient(circle, rgba(255,133,192,0.4) 0%, transparent 70%); border-radius: 50%; filter: blur(10px); animation: float 6s infinite; }
+        .bubble-2 { bottom: 15%; left: 10%; width: 200px; height: 200px; background: radial-gradient(circle, rgba(149,222,100,0.3) 0%, transparent 70%); border-radius: 50%; filter: blur(10px); animation: float 7s infinite reverse; }
+
+        .hero-top-info { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; font-weight: bold; color: var(--text-sub); font-size: 1.2rem; }
+        .hero-avatar { width: 50px; height: 50px; border-radius: 50%; border: 3px solid var(--pink); object-fit: cover; }
+        .hero-date { background: var(--white); padding: 5px 15px; border-radius: 20px; box-shadow: var(--shadow); }
+
+        /* 核心 Y2K 3D 字体 */
+        .hero-title-3d {
+            font-family: var(--font-en);
+            font-size: 9rem;
+            font-weight: 900;
+            color: var(--white);
+            margin: 0;
+            line-height: 1;
+            letter-spacing: 5px;
+            /* 模拟描边与3D立体感 */
+            -webkit-text-stroke: 3px var(--pink);
+            text-shadow: 
+                6px 6px 0 var(--blue),
+                12px 12px 0 var(--yellow),
+                18px 18px 0 var(--green);
+            animation: bounceIn 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-subtitle { font-size: 2.5rem; font-weight: 900; color: var(--pink); margin-top: 30px; letter-spacing: 8px; z-index: 1;}
+
+        @keyframes bounceIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+        /* ================= 关于我 ================= */
+        .about-layout { display: flex; gap: 60px; align-items: stretch; margin-bottom: 80px;}
+        .about-left { width: 60%; display: flex; flex-direction: column; justify-content: center; }
+        .about-right { width: 40%; position: relative;}
+
+        .main-title { font-size: 3.5rem; font-weight: 900; color: var(--text-main); margin-bottom: 15px; line-height: 1.2;}
+        .main-title span { color: var(--pink); }
+        .sub-title { font-size: 1.2rem; color: var(--text-sub); margin-bottom: 25px; font-weight: bold; }
+        .basic-info { display: flex; gap: 30px; margin-bottom: 30px; font-size: 1.1rem; font-weight: bold; color: var(--blue);}
+        
+        .tags { display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 40px; }
+        .tag { padding: 10px 20px; border-radius: 12px; font-weight: bold; font-size: 1rem; box-shadow: 4px 4px 0 rgba(0,0,0,0.05);}
+        .tag-1 { background: #ffe4e1; color: #d63384; border-bottom: 4px solid var(--pink); }
+        .tag-2 { background: #e0f7fa; color: #00838f; border-bottom: 4px solid var(--blue); }
+        .tag-3 { background: #fff9c4; color: #f57f17; border-bottom: 4px solid var(--yellow); }
+        .tag-4 { background: #e8f5e9; color: #2e7d32; border-bottom: 4px solid var(--green); }
+
+        .skills-section h3 { font-size: 1.5rem; color: var(--pink); margin-bottom: 20px; }
+        .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .skill-item { display: flex; align-items: flex-start; gap: 15px; background: var(--white); padding: 15px; border-radius: 16px; box-shadow: var(--shadow); }
+        .skill-icon { font-size: 2rem; background: var(--bg-color); padding: 10px; border-radius: 12px; line-height: 1;}
+        .skill-text h4 { font-size: 1.1rem; color: var(--text-main); margin-bottom: 5px;}
+        .skill-text p { font-size: 0.9rem; color: var(--text-sub); font-weight: bold;}
+
+        .profile-img-box { height: 100%; border-radius: 40px; overflow: hidden; border: 8px solid var(--white); box-shadow: var(--shadow); transform: rotate(2deg); transition: transform 0.4s; position: relative; }
+        .profile-img-box:hover { transform: rotate(0deg) scale(1.02); }
+        .profile-img-box img { width: 100%; height: 100%; object-fit: cover; min-height: 500px;}
+        
+        .btn-jump { display: block; margin-top: 20px; text-align: center; padding: 15px; background: var(--text-main); color: var(--white); font-weight: bold; font-size: 1.1rem; border-radius: 30px; transition: 0.3s; }
+        .btn-jump:hover { background: var(--pink); }
+
+        /* 卡片荣誉栏 */
+        .honor-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-bottom: 80px;}
+        .honor-card { background: var(--white); padding: 30px; border-radius: 20px; box-shadow: var(--shadow); position: relative; overflow: hidden; border-top: 6px solid; }
+        .honor-card:nth-child(1) { border-color: var(--blue); }
+        .honor-card:nth-child(2) { border-color: var(--yellow); }
+        .honor-card:nth-child(3) { border-color: var(--pink); }
+        .honor-card h3 { font-size: 1.3rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .honor-card p { font-size: 0.95rem; color: var(--text-sub); margin-bottom: 10px; line-height: 1.8; }
+        .honor-highlight { position: absolute; bottom: 20px; right: 20px; font-size: 3rem; font-weight: 900; opacity: 0.1; font-family: var(--font-en); }
+
+        /* 履历时间轴 */
+        .timeline-container { position: relative; max-width: 1000px; margin: 0 auto; padding-left: 20px;}
+        .timeline-container::before { content: ''; position: absolute; top: 0; left: 20px; height: 100%; width: 4px; background: linear-gradient(to bottom, var(--pink), var(--blue), var(--yellow)); border-radius: 2px; }
+        .timeline-item { position: relative; display: flex; margin-bottom: 50px; width: 100%; }
+        .timeline-item::before { content: ''; position: absolute; left: -10px; top: 5px; width: 24px; height: 24px; background: var(--white); border: 6px solid var(--pink); border-radius: 50%; z-index: 2; box-shadow: 0 0 10px rgba(255,133,192,0.5); }
+        .timeline-item:nth-child(2)::before { border-color: var(--blue); }
+        .timeline-item:nth-child(3)::before { border-color: var(--yellow); }
+        
+        .timeline-left { width: 30%; padding-left: 40px; padding-right: 20px; }
+        .timeline-time { font-family: var(--font-en); font-size: 1.5rem; font-weight: 900; color: var(--text-main); }
+        .timeline-org { font-size: 1.1rem; color: var(--pink); font-weight: bold; margin-top: 5px; }
+        
+        .timeline-right { width: 70%; background: var(--white); padding: 30px; border-radius: 20px; box-shadow: var(--shadow); }
+        .timeline-right ul { list-style: none; }
+        .timeline-right li { margin-bottom: 12px; color: var(--text-sub); position: relative; padding-left: 20px; }
+        .timeline-right li::before { content: '✨'; position: absolute; left: 0; top: 2px; font-size: 0.8rem;}
+        .timeline-right strong { color: var(--text-main); font-size: 1.05rem;}
+
+        /* ================= 运营作品 ================= */
+        .ops-grid { display: flex; flex-direction: column; gap: 80px; }
+        .ops-item { display: flex; align-items: center; gap: 60px; background: var(--white); padding: 50px; border-radius: 40px; box-shadow: var(--shadow); }
+        .ops-item:nth-child(even) { flex-direction: row-reverse; }
+
+        /* iPhone 拟物模型 */
+        .phone-left { width: 35%; display: flex; justify-content: center; }
+        .iphone-mockup {
+            width: 300px; height: 600px;
+            background: #fff; border: 14px solid #1a1a1a; border-radius: 45px;
+            position: relative; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+        /* 刘海屏 */
+        .iphone-mockup::before {
+            content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+            width: 140px; height: 30px; background: #1a1a1a;
+            border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; z-index: 10;
+        }
+        .phone-screen { width: 100%; height: 100%; overflow-y: scroll; scrollbar-width: none; }
+        .phone-screen::-webkit-scrollbar { display: none; } /* 隐藏滚动条 */
+        .phone-screen img { width: 100%; border-radius: 0; } /* 保证内部图片撑满 */
+
+        .ops-right { width: 65%; }
+        .ops-title { font-size: 2rem; color: var(--text-main); margin-bottom: 20px; display: flex; align-items: center; gap: 15px;}
+        .ops-title img { width: 40px; height: 40px; } /* 平台Logo */
+        .data-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 30px; }
+        .data-box { background: var(--bg-color); padding: 20px; border-radius: 16px; text-align: center; border: 2px solid transparent; }
+        .data-box:hover { border-color: var(--pink); background: var(--white); transform: translateY(-3px); transition: 0.3s;}
+        .data-box h4 { font-family: var(--font-en); font-size: 1.8rem; font-weight: 900; color: var(--text-main); margin-bottom: 5px; }
+        .data-box p { font-size: 0.9rem; color: var(--text-sub); font-weight: bold; }
+        
+        .ops-details { background: rgba(105, 192, 255, 0.05); padding: 25px; border-radius: 20px; border-left: 5px solid var(--blue); }
+        .ops-details img { margin-top: 15px; max-height: 150px; object-fit: cover; border-radius: 10px; }
+
+        /* ================= 剪辑作品 (超级视频播放器布局) ================= */
+        .clip-item { display: flex; gap: 40px; background: var(--white); padding: 40px; border-radius: 30px; box-shadow: var(--shadow); margin-bottom: 60px; }
+        .clip-left { width: 70%; display: flex; flex-direction: column; gap: 20px;}
+        .clip-right { width: 30%; display: flex; flex-direction: column; justify-content: center;}
+        
+        .clip-player-area { display: flex; gap: 15px; height: 450px; }
+        
+        /* 主视频窗口 */
+        .main-video-box { flex-grow: 1; background: #000; border-radius: 20px; position: relative; overflow: hidden; display: flex; justify-content: center; align-items: center;}
+        .main-video-box video { width: 100%; height: 100%; object-fit: cover; }
+        
+        /* 播放按钮蒙版 */
+        .play-btn-overlay { position: absolute; width: 60px; height: 60px; background: rgba(255,255,255,0.8); border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: 0.3s; z-index: 10;}
+        .play-btn-overlay::after { content: '▶'; font-size: 24px; color: var(--pink); margin-left: 5px; }
+        .play-btn-overlay:hover { transform: scale(1.1); background: var(--white); }
+
+        /* 右侧缩略图列表 */
+        .thumb-list { width: 120px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; padding-right: 5px; scrollbar-width: thin; scrollbar-color: var(--pink) transparent;}
+        .thumb-item { width: 100%; height: 80px; border-radius: 12px; cursor: pointer; object-fit: cover; opacity: 0.6; transition: 0.3s; border: 2px solid transparent;}
+        .thumb-item:hover, .thumb-item.active { opacity: 1; border-color: var(--pink); transform: scale(1.05); }
+
+        /* 控制按钮 */
+        .video-controls { display: flex; gap: 15px; justify-content: center; margin-top: 10px; }
+        .control-btn { padding: 10px 30px; background: var(--bg-color); border: none; border-radius: 30px; font-weight: bold; cursor: pointer; transition: 0.3s; color: var(--text-sub); font-size: 1rem;}
+        .control-btn:hover { background: var(--pink); color: var(--white); }
+
+        /* 文字解说区域 */
+        .clip-right h3 { font-size: 1.8rem; color: var(--pink); margin-bottom: 25px; }
+        .clip-right p { margin-bottom: 20px; color: var(--text-sub); line-height: 1.8; }
+        .clip-right strong { color: var(--text-main); font-size: 1.05rem; display: inline-block; margin-bottom: 5px; background: linear-gradient(120deg, rgba(255,214,102,0.4) 0%, rgba(255,214,102,0.4) 100%); background-repeat: no-repeat; background-size: 100% 40%; background-position: 0 80%;}
+
+        /* 竖屏视频特殊布局 (产品种草/工厂信息流) */
+        .vertical-split-area { display: flex; gap: 15px; height: 500px; flex-grow: 1; }
+        .vertical-video-box { flex: 1; background: #000; border-radius: 20px; overflow: hidden; position: relative; }
+        .vertical-video-box video { width: 100%; height: 100%; object-fit: cover; }
+
+        /* ================= AI 作品 ================= */
+        .ai-layout { display: flex; gap: 40px; align-items: stretch; }
+        .ai-left { width: 35%; background: linear-gradient(145deg, var(--white), rgba(179, 127, 235, 0.1)); padding: 40px; border-radius: 30px; box-shadow: var(--shadow); border: 2px dashed var(--purple); }
+        .ai-left h3 { font-size: 1.8rem; color: var(--purple); margin-bottom: 25px; }
+        .ai-left ul { margin-bottom: 30px; }
+        .ai-left li { margin-bottom: 15px; font-weight: bold; display: flex; align-items: flex-start; gap: 10px;}
+        .ai-left li span { color: var(--text-sub); font-weight: normal; display: block; font-size: 0.9rem; margin-top: 5px;}
+        .ai-left li::before { content: '🤖'; font-size: 1.2rem; }
+
+        .ai-right { width: 65%; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .ai-card { border-radius: 20px; overflow: hidden; position: relative; box-shadow: var(--shadow); cursor: pointer; aspect-ratio: 4/3; background: #000;}
+        .ai-card img, .ai-card video { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; opacity: 0.9;}
+        .ai-card:hover img, .ai-card:hover video { transform: scale(1.08); opacity: 1;}
+        .ai-mask { position: absolute; bottom: 0; left: 0; width: 100%; padding: 20px; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: var(--white); transform: translateY(20px); opacity: 0; transition: 0.3s; }
+        .ai-card:hover .ai-mask { transform: translateY(0); opacity: 1; }
+        .ai-mask h4 { font-size: 1.2rem; margin-bottom: 5px; }
+
+        /* ================= 多元创作作品 ================= */
+        .works-subsection { margin-bottom: 80px; }
+        .works-subsection h3 { font-size: 1.6rem; color: var(--text-main); margin-bottom: 30px; padding-left: 20px; border-left: 6px solid var(--yellow); display: inline-block;}
+        
+        .works-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
+        .work-card { border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); position: relative; aspect-ratio: 1/1; cursor: pointer; background: var(--white);}
+        .work-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .work-card:hover img { transform: scale(1.1); }
+        .work-info { position: absolute; inset: 0; background: rgba(255, 255, 255, 0.9); display: flex; justify-content: center; align-items: center; opacity: 0; transition: 0.4s; font-size: 1.2rem; font-weight: bold; color: var(--pink); border: 8px solid rgba(255,133,192,0.3); border-radius: 20px;}
+        .work-card:hover .work-info { opacity: 1; }
+
+        /* ================= 联系我 ================= */
+        .contact-section { min-height: 60vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(180deg, var(--bg-color), rgba(255,133,192,0.1)); position: relative;}
+        
+        .contact-art-text { text-align: center; margin-bottom: 50px; }
+        .contact-art-text h2 { font-family: var(--font-en); font-size: 5rem; font-weight: 900; color: var(--pink); line-height: 1; letter-spacing: 2px; text-shadow: 4px 4px 0 var(--white), 8px 8px 0 var(--yellow);}
+        .contact-art-text p { font-size: 2rem; font-weight: bold; color: var(--text-main); margin-top: 10px; }
+
+        .contact-icons { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center;}
+        .contact-btn { display: flex; align-items: center; gap: 15px; padding: 15px 30px; background: var(--white); border-radius: 40px; font-size: 1.2rem; font-weight: bold; box-shadow: var(--shadow); transition: all 0.3s; border: 2px solid transparent;}
+        .contact-btn:hover { transform: translateY(-5px); border-color: var(--pink); }
+        .contact-btn.highlight { background: var(--text-main); color: var(--white); }
+        .contact-btn.highlight:hover { background: var(--pink); border-color: var(--pink); }
+        .icon-emoji { font-size: 1.5rem; }
+
+        footer { text-align: center; padding: 30px; background: var(--white); color: var(--text-sub); font-size: 0.95rem; font-weight: bold; border-top: 2px dashed rgba(0,0,0,0.05);}
+
+        /* ================= 响应式适配 (手机端) ================= */
+        @media (max-width: 1024px) {
+            .hero-title-3d { font-size: 6rem; }
+            .about-layout, .ops-item, .ops-item:nth-child(even), .clip-item, .ai-layout { flex-direction: column; gap: 40px;}
+            .about-left, .about-right, .ops-left, .ops-right, .clip-left, .clip-right, .ai-left, .ai-right, .phone-left, .timeline-left, .timeline-right { width: 100%; }
+            .timeline-item { flex-direction: column; }
+            .timeline-left { padding-left: 40px; margin-bottom: 10px; }
+            .honor-cards { grid-template-columns: 1fr; }
+            .data-grid { grid-template-columns: repeat(2, 1fr); }
+            .phone-left { margin-bottom: 30px; }
+            .vertical-split-area { height: 350px; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container { padding: 0 20px; }
+            .nav-links {
+                display: none; flex-direction: column; position: absolute; top: 80px; left: 0; width: 100%;
+                background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); padding: 20px 0; text-align: center; transform: none; box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            }
+            .nav-links.active { display: flex; }
+            .menu-toggle { display: block; }
+            .btn-talk { display: none; } /* 手机端隐藏导航右上角按钮，简化界面 */
+            
+            .hero-title-3d { font-size: 4.5rem; letter-spacing: 2px; }
+            .hero-subtitle { font-size: 1.8rem; }
+            .main-title { font-size: 2.5rem; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .clip-player-area { flex-direction: column; height: auto; }
+            .main-video-box { aspect-ratio: 16/9; }
+            .thumb-list { width: 100%; flex-direction: row; height: 100px; padding-right: 0; padding-bottom: 5px; overflow-x: auto; }
+            .thumb-item { width: 120px; height: 100%; flex-shrink: 0; }
+            .ai-right { grid-template-columns: 1fr; }
+            .contact-art-text h2 { font-size: 3.5rem; }
+            .contact-art-text p { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 导航栏 -->
+    <header>
+        <div class="nav-container">
+            <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#about">关于我</a></li>
+                <li><a href="#ops">运营作品</a></li>
+                <li><a href="#clips">剪辑作品</a></li>
+                <li><a href="#ai">AI作品</a></li>
+                <li><a href="#works">多元创作作品</a></li>
+            </ul>
+            <a href="#contact" class="btn-talk">Let's Talk！ 📞</a>
+        </div>
+    </header>
+
+    <!-- 首页封面 -->
+    <section id="home" class="hero">
+        <span class="decoration star-1">✨</span>
+        <span class="decoration star-2">🌟</span>
+        <div class="decoration bubble-1"></div>
+        <div class="decoration bubble-2"></div>
+
+        <div class="hero-top-info reveal">
+            <!-- 替换为您自己的小头像 -->
+            <img src="图片/小头像.jpg" class="hero-avatar">
+            <span>Design by Ruio</span>
+            <span class="hero-date">［2021-2026］</span>
+        </div>
+        
+        <h1 class="hero-title-3d reveal" style="transition-delay: 0.2s;">PORTFOLIO</h1>
+        <h2 class="hero-subtitle reveal" style="transition-delay: 0.4s;">设计作品合集</h2>
+    </section>
+
+    <!-- 关于我 -->
+    <section id="about" class="container reveal">
+        <h2 class="section-title">关于我</h2>
+        
+        <div class="about-layout">
+            <div class="about-left">
+                <h3 class="main-title"><span>谢瑞瓯</span>｜视频剪辑师</h3>
+                <p class="sub-title">产品设计/非遗手工背景 | 全链路视频创作+多平台运营</p>
+                
+                <div class="basic-info">
+                    <span>🎂 2002年11月</span>
+                    <span>🎓 杭州师范大学 (公共艺术专业)</span>
+                </div>
+
+                <div class="tags">
+                    <span class="tag tag-1">商业视频剪辑</span>
+                    <span class="tag tag-2">多平台运营(小红书/TikTok/Ins)</span>
+                    <span class="tag tag-3">产品全案设计</span>
+                    <span class="tag tag-4">非遗手工创作</span>
+                </div>
+
+                <div class="skills-section">
+                    <h3>🛠️ 技能掌握</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <span class="skill-icon">🎞️</span>
+                            <div class="skill-text">
+                                <h4>核心视频剪辑</h4>
+                                <p>剪映、Adobe Premiere Pro (PR)</p>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-icon">✨</span>
+                            <div class="skill-text">
+                                <h4>视频后期特效/包装</h4>
+                                <p>Adobe After Effects (AE)</p>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-icon">🎨</span>
+                            <div class="skill-text">
+                                <h4>视觉设计/平面创作</h4>
+                                <p>PS、AI、Lightroom (LRC)</p>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-icon">🤖</span>
+                            <div class="skill-text">
+                                <h4>3D & AI 辅助创作</h4>
+                                <p>Blender、Midjourney、sora、即梦</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-right">
+                <!-- 替换为真实职业照 -->
+                <div class="profile-img-box">
+                    <img src="图片/个人照.jpg" alt="个人照片">
+                </div>
+                <a href="#clips" class="btn-jump">查看剪辑案例 👇</a>
+            </div>
+        </div>
+
+        <!-- 荣誉背书 -->
+        <div class="honor-cards reveal">
+            <div class="honor-card">
+                <h3>📜 技能证书</h3>
+                <p>✔ 普通话二甲</p>
+                <p>✔ 高中美术教师资格证</p>
+                <span class="honor-highlight">01</span>
+            </div>
+            <div class="honor-card">
+                <h3>🏆 竞赛获奖 (20余项)</h3>
+                <p>✔ 浙江省多媒体作品设计竞赛 省一等奖</p>
+                <p>✔ 全国“青花奖”陶瓷首饰大赛 入围奖</p>
+                <p>✔ 大学生广告艺术设计大赛 省优秀奖</p>
+                <p>✔ 国际大学生创新大赛 校二等奖(2次)</p>
+                <span class="honor-highlight">02</span>
+            </div>
+            <div class="honor-card">
+                <h3>🎖️ 个人荣誉 (26余项)</h3>
+                <p>✔ 浙江省优秀毕业生</p>
+                <p>✔ 浙江省政府奖学金 (2次)</p>
+                <p>✔ 校优秀学生一等奖学金 (2次)</p>
+                <p>✔ 校三好学生 (3次)</p>
+                <span class="honor-highlight">03</span>
+            </div>
+        </div>
+
+        <!-- 履历时间轴 -->
+        <h3 class="section-title" style="font-size: 2rem; margin-top: 40px;">履历背景栏</h3>
+        <div class="timeline-container">
+            <div class="timeline-item reveal">
+                <div class="timeline-left">
+                    <div class="timeline-time">2021</div>
+                    <div class="timeline-org">浙江美术统考</div>
+                </div>
+                <div class="timeline-right">
+                    <ul>
+                        <li>统考成绩：<strong>91分 (排名 284/20229)</strong>，具备扎实的美术功底与极高的视觉审美。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-left">
+                    <div class="timeline-time">2021.09 - 2025.06</div>
+                    <div class="timeline-org">杭州师范大学<br>公共艺术专业 本科</div>
+                </div>
+                <div class="timeline-right">
+                    <ul>
+                        <li><strong>成绩优异：</strong>GPA <strong>3.82</strong>，专业绩点 <strong>4/53</strong>，综测 <strong>1/21</strong>。</li>
+                        <li><strong>校园经历：</strong>杭州亚运会小青荷志愿者、学院学生会部长。</li>
+                        <li><strong>实践教学：</strong>8所学校社团外聘教师，指导学生荣获市级/区级奖项。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-left">
+                    <div class="timeline-time">2025.06 - 2026.03</div>
+                    <div class="timeline-org">杭州蜜巢设计有限公司<br>设计助理</div>
+                </div>
+                <div class="timeline-right">
+                    <ul>
+                        <li><strong>核心工作：</strong>深度参与公司产品全案开发（配方调整/包装/SKU/网页设计）。</li>
+                        <li><strong>视频与运营：</strong>全流程负责产品宣发视频（拍摄/剪辑/多平台运营）；小红书/TikTok/Ins平台矩阵运营，实现核心数据突破。</li>
+                        <li><strong>能力提升：</strong>打通“产品商业逻辑 + 视频创作 + 多平台运营”，积累从设计到内容的全链路实战能力。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- 运营作品 -->
+    <section id="ops" class="container reveal">
+        <h2 class="section-title">运营作品</h2>
+        <div class="ops-grid">
+            
+            <!-- 小红书 -->
+            <div class="ops-item reveal">
+                <div class="phone-left">
+                    <div class="iphone-mockup">
+                        <div class="phone-screen">
+                            <!-- 替换为小红书长截图 -->
+                            <img src="图片/小红书.jpg" alt="小红书展示">
+                        </div>
+                    </div>
+                </div>
+                <div class="ops-right">
+                    <h3 class="ops-title">
+                        <span style="background: red; color: white; padding: 2px 8px; border-radius: 8px; font-size: 1rem;">小红书</span> 
+                        国内平台矩阵运营
+                    </h3>
+                    <div class="data-grid">
+                        <div class="data-box"><h4>5W+</h4><p>累计播放量</p></div>
+                        <div class="data-box"><h4>3.5K+</h4><p>点赞数</p></div>
+                        <div class="data-box"><h4>1.5K+</h4><p>收藏数</p></div>
+                        <div class="data-box"><h4>300+</h4><p>互动评论</p></div>
+                    </div>
+                    <div class="ops-details">
+                        <p><strong>爆款数据拆解：</strong>通过精准的封面视觉抓取与极具网感的标题文案，单篇笔记最高突破行业平均互动率。搭配数据趋势监测，持续优化种草逻辑。</p>
+                        <!-- 可在此放一张横向的数据折线图截图 -->
+                        <img src="图片/小红书数据.jpg" alt="趋势图">
+                    </div>
+                </div>
+            </div>
+
+            <!-- TikTok -->
+            <div class="ops-item reveal">
+                <div class="phone-left">
+                    <div class="iphone-mockup">
+                        <div class="phone-screen">
+                            <img src="图片/tiktok.jpg" alt="TikTok展示">
+                        </div>
+                    </div>
+                </div>
+                <div class="ops-right">
+                    <h3 class="ops-title">
+                        <span style="background: #000; color: white; padding: 2px 8px; border-radius: 8px; font-size: 1rem;">TikTok</span> 
+                        海外短视频出海运营
+                    </h3>
+                    <div class="data-grid">
+                        <div class="data-box"><h4>15W+</h4><p>播放量</p></div>
+                        <div class="data-box"><h4>2k+</h4><p>点赞互动</p></div>
+                        <div class="data-box"><h4>3w+</h4><p>销售额</p></div>
+                        <div class="data-box"><h4>Top 5</h4><p>热门标签排位</p></div>
+                    </div>
+                    <div class="ops-details">
+                        <p><strong>运营策略：</strong>适配海外用户快节奏审美，优化视频前3秒停留率。配合热门BGM与本地化话题标签（Hashtag），实现产品海外曝光破圈。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instagram -->
+            <div class="ops-item reveal">
+                <div class="phone-left">
+                    <div class="iphone-mockup">
+                        <div class="phone-screen">
+                            <img src="图片/ins.jpg" alt="IG展示">
+                        </div>
+                    </div>
+                </div>
+                <div class="ops-right">
+                    <h3 class="ops-title">
+                        <span style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: white; padding: 2px 8px; border-radius: 8px; font-size: 1rem;">Instagram</span> 
+                        视觉系美学运营
+                    </h3>
+                    <div class="data-grid">
+                        <div class="data-box"><h4>300W+</h4><p>Reels播放</p></div>
+                        <div class="data-box"><h4>10w+</h4><p>帖子红心</p></div>
+                        <div class="data-box"><h4>100+</h4><p>合作询单</p></div>
+                        <div class="data-box"><h4>13%</h4><p>主页转化率</p></div>
+                    </div>
+                    <div class="ops-details">
+                        <p><strong>视觉驱动：</strong>充分发挥美术科班的色彩与排版优势，打造高质量Grid网格主页。通过精美的Reels快剪视频，吸引海外商单与品牌合作。</p>
+                        <img src="图片/ins爆款.jpg" alt="趋势图">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- 剪辑作品 -->
+    <section id="clips" class="container reveal">
+        <h2 class="section-title">剪辑作品</h2>
+
+        <!-- 01. 商品链接视频 (播放器组件布局) -->
+        <div class="clip-item reveal">
+            <div class="clip-left">
+                <div class="clip-player-area">
+                    <div class="main-video-box" id="playerBox1" onclick="playMockVideo('playerBox1')">
+                        <!-- 占位视频封面 -->
+                        <iframe src="https://player.bilibili.com/player.html?bvid=BV1fyXtB6EEX&autoplay=0" 
+						        scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"
+						       style="width:100%;height:100%;border:0;"controls></iframe>
+                        
+                    </div>
+                    <!-- 右侧略缩图 
+                    <div class="thumb-list">
+                        <video src="视频/1商品链接视频/2.mp4" class="thumb-item active" onclick="switchVideo('playerBox1', this)"controls>
+                        <video src="视频/1商品链接视频/3.mp4" class="thumb-item" onclick="switchVideo('playerBox1', this)"controls>
+                        <video src="视频/1商品链接视频/4.mp4" class="thumb-item" onclick="switchVideo('playerBox1', this)"controls>
+                        <video src="视频/1商品链接视频/5.mp4" class="thumb-item" onclick="switchVideo('playerBox1', this)"controls>
+                    </div>-->
+					
+                </div>
+               <!-- <div class="video-controls">
+                    <button class="control-btn">← 上一个视频</button>
+                    <button class="control-btn">下一个视频 →</button>
+                </div>-->
+            </div>
+            <div class="clip-right">
+                <h3>01. 商品链接视频</h3>
+                <p><strong>项目背景：</strong><br>产品商业宣发，服务于产品销售与商务种草，为电商转化提供视觉弹药。</p>
+                <p><strong>我的职责：</strong><br>全流程负责（前期策划 / 实景拍摄 / 剪辑包装 / 封面设计 / 多平台发布）。</p>
+                <p><strong>能力体现：</strong>网感强，节奏紧凑，快速抓住消费者眼球，提升商品卡点击率。</p>
+            </div>
+        </div>
+
+        <!-- 02. 产品种草视频 (分屏竖屏) -->
+        <div class="clip-item reveal">
+            <div class="clip-left">
+                <div class="clip-player-area">
+                    <!-- 分屏展示 2 个竖屏视频 -->
+                    <div class="vertical-split-area">
+                        <div class="vertical-video-box">
+							<iframe src="https://player.bilibili.com/player.html?bvid=BV1PeXtBEEVG&autoplay=0" alt="竖屏"
+							        scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"
+							       style="width:100%;height:100%;bor100%der:0;"controls></iframe>
+                            <!-- <video src="视频/2产品种草视频/1.mp4" alt="竖屏" style="width:100%;height:100%;object-fit:cover;"controls>-->
+                            <div class="play-btn-overlay"></div>
+                        </div>
+                        <div class="vertical-video-box">
+                            <iframe src="https://player.bilibili.com/player.html?bvid=BV1AeXtBEERu&autoplay=0" alt="竖屏"
+                                    scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"
+                                   style="width:100%;height:100%;border:0;"controls></iframe>
+                            <div class="play-btn-overlay"></div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+            <div class="clip-right">
+                <h3>02. 产品种草视频</h3>
+                <p><strong>核心亮点：</strong><br>结合产品设计思维，精准提炼痛点与卖点，画面构图与调色极致贴合年轻化平台审美。</p>
+                <p><strong>运营成果：</strong><br>ins斩获 <strong>300万+</strong> 播放，<strong>10万+</strong> 点赞</p>
+            </div>
+        </div>
+
+        <!-- 03. 工厂信息流视频 -->
+        <div class="clip-item reveal">
+            <div class="clip-left">
+                <div class="clip-player-area">
+                    <div class="vertical-split-area">
+                        <div class="vertical-video-box">
+                            <iframe src="https://player.bilibili.com/player.html?bvid=BV1cBXtB1EaP&autoplay=0" alt="竖屏"
+                                    scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"
+                                   style="width:100%;height:100%;border:0;"controls></iframe>
+                            <div class="play-btn-overlay"></div>
+                        </div>
+                        <div class="vertical-video-box">
+                            <iframe src="https://player.bilibili.com/player.html?bvid=BV1cBXtB1ECV&autoplay=0" alt="竖屏"
+                                    scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"
+                                   style="width:100%;height:100%;border:0;"controls></iframe>
+                            <div class="play-btn-overlay"></div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+            <div class="clip-right">
+                <h3>03. 工厂信息流视频</h3>
+                <p><strong>呈现重点：</strong><br>工厂硬核实力与产品严苛品质的视觉化呈现。</p>
+                <p><strong>剪辑策略：</strong><br>节奏紧凑、信息清晰直接，高度适配 B 端招商与企业宣传场景，有效提升品牌信任背书，降低沟通成本。</p>
+            </div>
+        </div>
+
+        <!-- 04. 博物馆活动快剪 -->
+        <div class="clip-item reveal">
+            <div class="clip-left">
+                <div class="clip-player-area">
+                    <div class="main-video-box">
+                        <iframe src="https://player.bilibili.com/player.html?bvid=BV1rzXjBLEpZ&autoplay=0"
+                                scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"
+                               style="width:100%;height:100%;border:0;"controls></iframe>
+                       
+                    </div>
+                </div>
+            </div>
+            <div class="clip-right">
+                <h3>04. 萧山博物馆活动快剪</h3>
+                <p><strong>项目背景：</strong><br>官方线下文化活动创作，成片于官方公众号正式发布。</p>
+                <p><strong>剪辑亮点：</strong><br>面对海量现场素材能做到高效筛选、音乐节奏精准把控、现场热烈氛围深度渲染。具备承接官方、政企合作级别视频的专业制作能力。</p>
+            </div>
+        </div>
+
+        <!-- 05. 公益纪实类视频 -->
+        <div class="clip-item reveal">
+            <div class="clip-left">
+                <div class="clip-player-area">
+                    <div class="main-video-box">
+                        <iframe src="https://player.bilibili.com/player.html?bvid=BV15QwMzqEDS&autoplay=0"
+                                scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"
+                               style="width:100%;height:100%;border:0;"controls></iframe>
+                       
+                    </div>
+                </div>
+            </div>
+            <div class="clip-right">
+                <h3>05. 公益纪实类视频</h3>
+                <p><strong>项目重点：</strong><br>人文叙事深度 + 视觉情感表达。</p>
+                <p><strong>美学赋能：</strong><br>以美术生的专业审美打造电影级画面美感，使作品兼具感人故事性与极高的观赏性，充分体现剪辑风格的多元驾驭能力。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI作品 -->
+    <section id="ai" class="container reveal">
+        <h2 class="section-title">AI 赋能作品</h2>
+        <div class="ai-layout">
+            <div class="ai-left">
+                <h3>🤖 AI 创作工具箱</h3>
+                <ul>
+                    <li><strong>主力工具：</strong> <span>Midjourney / sora / 即梦</span></li>
+                    <li><strong>核心能力：</strong> <span>AI视觉素材生成 / AI短视频创作 / AI+设计剪辑无缝融合</span></li>
+                    <li><strong>应用场景：</strong> <span>深度赋能视频剪辑前期分镜、产品包装设计打样，实现创意破圈与成片提效。</span></li>
+                </ul>
+            </div>
+            <div class="ai-right">
+                <div class="ai-card">
+                    <!-- 模拟视频静音自动播放 -->
+                    <img src="图片/粉底液.jpg" alt="AI">
+                    <div class="ai-mask"><h4>AI视觉素材</h4><p>视频场景背景与配图延伸</p></div>
+                </div>
+                <div class="ai-card">
+                   <iframe src="https://player.bilibili.com/player.html?bvid=BV1nbXyBdEBS&autoplay=0" alt="竖屏"
+                           scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"
+                          style="width:100%;height:100%;bor100%der:0;"controls></iframe>
+                    <div class="ai-mask"><h4>AI视频创作</h4><p>Sora/即梦 动态分镜测试</p></div>
+                </div>
+                <div class="ai-card" style="grid-column: span 2; aspect-ratio: 21/9;">
+                    <img src="图片/玻璃画5.jpg" alt="AI">
+                    <div class="ai-mask"><h4>AI 融合应用</h4><p>AI 生成素材结合 PS/PR 进行二次质感精修与商业化包装</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- 多元创作作品 -->
+    <section id="works" class="container reveal">
+        <h2 class="section-title">多元创作作品</h2>
+
+        <div class="works-subsection">
+            <h3>🎨 产品 & 视觉设计</h3>
+            <div class="works-grid">
+                <div class="work-card">
+                    <img src="图片/玻璃画1.jpg" alt="作品">
+                    <div class="work-info">玻璃画颜料包装</div>
+                </div>
+                <div class="work-card">
+                    <img src="图片/玻璃画2.jpg" alt="作品">
+                    <div class="work-info">SKU 视觉体系</div>
+                </div>
+                <div class="work-card">
+                    <img src="图片/玻璃画3.jpg" alt="作品">
+                    <div class="work-info">宣发落地页设计</div>
+                </div>
+                <div class="work-card">
+                    <img src="图片/玻璃画4.jpg" alt="作品">
+                    <div class="work-info">小红书视频封面</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="works-subsection">
+            <h3>🏺 非遗手工创作 (精选)</h3>
+            <div class="works-grid">
+                <div class="work-card">
+                    <img src="图片/扎染.jpg" alt="作品">
+                    <div class="work-info">传统植物扎染</div>
+                </div>
+                <div class="work-card">
+                    <img src="图片/珐琅.jpg" alt="作品">
+                    <div class="work-info">珐琅首饰</div>
+                </div>
+                <div class="work-card">
+                    <img src="图片/金工.jpg" alt="作品">
+                    <div class="work-info">金属编织工艺</div>
+                </div>
+                <div class="work-card">
+                    <img src="图片/纤维.jpg" alt="作品">
+                    <div class="work-info">材料综合装置</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 联系我 -->
+    <section id="contact" class="contact-section reveal">
+        <div class="contact-art-text">
+            <h2>THANKS</h2>
+            <p>For Watching</p>
+            <p style="font-size: 1.5rem; color: var(--text-sub); margin-top: 20px;">—— 期待您的回电与合作 ——</p>
+        </div>
+
+        <div class="contact-icons">
+            <a href="tel:13857759193" class="contact-btn">
+                <span class="icon-emoji">📞</span> 13857759193
+            </a>
+            <a href="mailto:1935532725@qq.com" class="contact-btn">
+                <span class="icon-emoji">📧</span> 1935532725@qq.com
+            </a>
+            <!-- 请替换为您自己的作品集链接 -->
+            <a href="https://pan.baidu.com/s/1lh7nh03ZGZr-6WpDJa0aqw?pwd=2026 提取码: 2026" class="contact-btn" target="_blank">
+                <span class="icon-emoji">🔗</span> 作品集网盘/主页
+            </a>
+            <!-- 请替换为同目录下的真实简历PDF文件名 -->
+            <a href="谢瑞瓯简历2026.pdf" download class="contact-btn highlight">
+                <span class="icon-emoji">📄</span> 下载简历 PDF
+            </a>
+        </div>
+    </section>
+
+    <!-- 版权底部 -->
+    <footer>
+        © 2026 谢瑞瓯 个人作品集网站 | 所有作品均为原创，未经允许请勿转载
+    </footer>
+
+    <!-- 交互脚本 -->
+    <script>
+        // 1. 手机端导航栏汉堡菜单逻辑
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // 2. 页面滚动动画 (Intersection Observer)
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // 动画只触发一次
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 3. 模拟视频播放器切换效果 (基础JS交互)
+        // 实际使用时，若有真实video标签，可修改为切换 video.src
+        function switchVideo(boxId, thumbElement) {
+            const mainBox = document.getElementById(boxId);
+            const mainImg = mainBox.querySelector('img');
+            
+            // 切换图片src演示效果
+            mainImg.src = thumbElement.src;
+            
+            // 更新缩略图高亮状态
+            const thumbs = thumbElement.parentElement.querySelectorAll('.thumb-item');
+            thumbs.forEach(t => t.classList.remove('active'));
+            thumbElement.classList.add('active');
+            
+            // 每次切换时添加一个微小动画反馈
+            mainImg.style.opacity = '0.5';
+            setTimeout(() => { mainImg.style.opacity = '1'; }, 150);
+        }
+
+        function playMockVideo(boxId) {
+            // 这里可以替换为控制真实 <video> 播放的逻辑
+            const btn = document.querySelector(`#${boxId} .play-btn-overlay`);
+            btn.style.transform = "scale(0)";
+            setTimeout(() => { 
+                alert("在此处嵌入您的真实视频进行播放。");
+                btn.style.transform = "scale(1)"; 
+            }, 500);
+        }
+    </script>
+</body>
+</html>
